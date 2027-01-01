@@ -13,6 +13,7 @@
 <p align="center">
   <a href="#contents">Contents</a> ·
   <a href="#setup-scripts">Setup</a> ·
+  <a href="#rules">Rules</a> ·
   <a href="#skills">Skills</a> ·
   <a href="#device-scripts">Devices</a> ·
   <a href="#git-aliases">Git Aliases</a>
@@ -24,9 +25,10 @@
 
 | Folder | What is inside |
 |---|---|
-| `setup/` | Git config, SSH bootstrap, AOSP build environment, Bash-it, Crowdin CLI, and `ksau` index scripts. |
-| `devices/` | Source, kernel, HAL, and build scripts for `avicii`, `land`, and `whyred`. |
+| `setup/` | Git config, SSH bootstrap, AI rules/skills sync, AOSP build environment, Bash-it, Crowdin CLI, and `ksau` index scripts. |
+| `rules/` | Universal AI agent rules (`AGENTS.md`) for Gemini, Antigravity, Claude Code, Codex, and other tools. |
 | `skills/` | Personal AI agent skills for Git standards, UI design, and anti-slop review. |
+| `devices/` | Source, kernel, HAL, and build scripts for `avicii`, `land`, and `whyred`. |
 
 ## Setup scripts
 
@@ -39,12 +41,30 @@ bash toolkit/setup/git.sh
 
 | Script | Purpose |
 |---|---|
+| `setup/ai_sync.ps1` | Syncs `rules/AGENTS.md` and `skills/` into Gemini, Claude, or Codex on Windows (`-Target gemini\|claude\|codex\|all`). |
+| `setup/ai_sync.sh` | Syncs `rules/AGENTS.md` and `skills/` into Gemini, Claude, or Codex on Linux, macOS, or Termux. |
 | `setup/git.sh` | Sets global Git user details and adds 20 workflow aliases. |
 | `setup/ssh_bootstrap.sh` | Checks `git`/`gh` (installs dependencies on Termux), authenticates with GitHub, clones private `Darkstar085/ssh-keys` into a temp directory, and runs its `setup.sh`. |
 | `setup/environment_setup.sh` | Installs AOSP build packages, GitHub CLI (`gh`), `android-udev-rules`, and `repo` on Ubuntu, Debian, or Mint. |
 | `setup/bash_it.sh` | Installs Bash-it and switches the default theme from `bobby` to `zork`. |
 | `setup/crowdin_setup.sh` | Installs Crowdin CLI (`crowdin3.deb`) and required Python packages. |
 | `setup/ksau_index.sh` | Installs `rclone`, `jq`, and `global_index_source`, then runs `ksau setup`. |
+
+## Rules
+
+[`rules/AGENTS.md`](rules/AGENTS.md) holds the global rules for Android testing, code and doc habits, default skill routing, and Git/pre-commit checks. Sync it along with `skills/` in one command:
+
+```powershell
+# Windows (gemini, claude, codex, or all)
+.\toolkit\setup\ai_sync.ps1 -Target all
+```
+
+```bash
+# Linux, macOS, or Termux
+bash toolkit/setup/ai_sync.sh all
+```
+
+See [`rules/README.md`](rules/README.md) for the exact target path used by each tool.
 
 ## Skills
 
