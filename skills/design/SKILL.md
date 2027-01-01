@@ -240,19 +240,32 @@ Use for full-width CTAs, dialog actions, sheet dismiss pills, and primary action
 
 ## 8. Screen Templates & Consistency (Compose)
 
+### AppCard Style (Default Grouped & Content Cards)
+
+Exact reusable card recipe with a **top-lit fading border** (visible on the top edge, fading softly out toward the bottom edge so the bottom side disappears cleanly into the surface):
+
+- **Shape**: `RoundedCornerShape(22.dp)`.
+- **Fill** (`Brush.verticalGradient`):
+  - **Dark**: `surfaceVariant.copy(alpha = 0.16f)` (top) -> `surfaceVariant.copy(alpha = 0.06f)` (bottom).
+  - **Light**: `surface` (top) -> `surface.copy(alpha = 0.85f)` (bottom).
+- **Fading Border** (`1.dp`, `Brush.verticalGradient`):
+  - **Dark**: `onSurface.copy(alpha = 0.28f)` (top, visible) -> `outlineVariant.copy(alpha = 0.08f)` (bottom, faded out).
+  - **Light**: `Color.White.copy(alpha = 0.90f)` (top, visible) -> `outlineVariant.copy(alpha = 0.35f)` (bottom, faded out).
+- Never use a flat uniform 4-sided solid border on these cards; always fade the border alpha from top to bottom with `Brush.verticalGradient`.
+
 ### About Page Layout
 
 1. **Top bar & width cap**: Transparent glass top bar with circular glass back button; centered column (`widthIn(max = 760.dp)`, `horizontal = 14.dp`, `vertical = 12.dp`, `spacedBy(12.dp)`).
-2. **Hero card (`RoundedCornerShape(24.dp)`)**: Glass card tint + subtle radial accent glow (`primary 0.16f` dark / `0.10f` light) + `0.85.dp` specular border. Centered `62.dp` icon (`RoundedCornerShape(18.dp)`), bold `titleLarge` name, version capsule pill (`CircleShape`, `accent 0.18f` dark / `0.12f` light, `0.75.dp` accent border), centered `bodySmall` description, `ConcentricGlassPill` **Check for updates** CTA (`48.dp`, `fillMaxWidth(0.84f)` with spinner), and small info icon + update hint row.
-3. **Merged `Get involved` glass card (`RoundedCornerShape(24.dp)`)**: Bold `primary` section label over one card with 4 rows separated by aligned dividers (`start = 72.dp, end = 14.dp, height = 0.75.dp`, `onSurface 0.09f` dark / `0.08f` light). Each row uses a `46.dp` `RoundedCornerShape(14.dp)` accent tile with white `24.dp` icon, `titleSmall` semi-bold title, and `bodySmall` subtitle:
+2. **Hero card (`RoundedCornerShape(24.dp)`, `horizontal = 18.dp, vertical = 20.dp`)**: Subtle radial accent glow (`primary 0.16f` dark / `0.10f` light) + `0.85.dp` alpha hairline (or `AppCard` border). Centered `62.dp` icon container (`RoundedCornerShape(18.dp)`, `accent 0.18f` dark / `0.12f` light, `6.dp` inner padding), bold `titleLarge` name, version capsule pill (`CircleShape`, `accent 0.18f` dark / `0.12f` light, `0.75.dp` accent border `0.32f` dark / `0.24f` light, `labelLarge` white dark / accent light), centered `bodySmall` description, `ConcentricPillButton` (`variant = Tonal`, `48.dp`, `fillMaxWidth(0.84f)`) with `Icons.Default.SystemUpdate` (`18.dp`) + **Check for updates** (spinner while checking), and `accent`-tinted `16.dp` `Info` icon + update hint row.
+3. **Merged `Get involved` grouped card**: Bold `labelLarge` `primary` section label (`start = 6.dp, bottom = 8.dp`) over one card with 4 rows separated by aligned dividers (`start = 70.dp, end = 14.dp, height = 0.75.dp`, `onSurface 0.09f` dark / `0.08f` light). Each row uses a `46.dp` `RoundedCornerShape(14.dp)` accent tile with white `24.dp` icon, `titleSmall` semi-bold title, and `bodySmall` subtitle:
    1. **Source** (GitHub icon) -> repository URL.
    2. **Contact** (BugReport icon) -> Telegram/issue URL.
    3. **Support** (Favorite icon) -> **Support** glass bottom sheet.
-   4. **License** (unique document icon, never reusing `Info`) -> **License** glass bottom sheet; trailing divider (`1.dp × 34.dp`) + `© <Year> <AppName>`.
+   4. **License** (unique document icon `Description`, never reusing `Info`) -> **License** glass bottom sheet; trailing divider (`1.dp × 34.dp`, `outlineVariant`) + `© <Year>`.
 4. **Support & License bottom sheets (`AppGlassBottomSheetOverlay`)**:
-   - **Support**: bold `titleLarge`, inner `20.dp` card (`onSurface 0.07f` dark / `0.05f` light, `0.85.dp` border) with **UPI** (`ic_upi`), **PayPal** (`ic_paypal`), and **Ko-fi** (`ic_kofi`) rows using matching `46.dp` accent tiles, plus full-width `48.dp` tonal **Close** pill.
+   - **Support**: bold `titleLarge`, inner `20.dp` card (`rememberGlassInnerColor()`, `0.85.dp` alpha hairline) with **UPI** (`ic_upi`), **PayPal** (`ic_paypal`), and **Ko-fi** (`ic_kofi`) rows using matching `46.dp` accent tiles and `70.dp`-inset dividers, plus full-width `48.dp` tonal `ConcentricPillButton` **Close** pill.
    - **License**: bold `titleLarge`, scrollable inner card (`heightIn(max = 380.dp)`) with full license text (`bodySmall`, `onSurfaceVariant`), plus matching tonal **Close** pill.
-5. **Footer**: Centered `Made with [animated heart] by <Author>` (`top = 32.dp, bottom = 24.dp`).
+5. **Footer**: Centered `Made with [22.dp animated heart] by <Author>` (`bodySmall`, `onSurfaceVariant`, `top = 32.dp, bottom = 24.dp`).
 
 ### Settings Icon Consistency & Uniqueness
 
@@ -263,7 +276,7 @@ Use for full-width CTAs, dialog actions, sheet dismiss pills, and primary action
 
 Reuse this universal flow for GitHub-hosted app updates so every app behaves and looks consistent:
 
-1. **Dialog states (all inside `GlassOverlayHost` with `WalloraGlassDialog` / `AppGlassDialog`, `glassInnerColor()` inner cards, and `ConcentricGlassPill` actions)**:
+1. **Dialog states (all inside `GlassOverlayHost` with `AppGlassDialog`, `glassInnerColor()` inner cards, and `ConcentricGlassPill` actions)**:
    - **Update available**: App icon (`56.dp`, `16.dp` radius) + app name + short subtitle; summary card with `Your version -> Latest version`, `Size`, and `Released` date separated by an alpha hairline divider; scrollable `What's new` changelog card; preserved-data notice card; trailing `Not now` (neutral) and `Download` (primary) pills.
    - **Downloading update**: Leading icon tile (`48.dp`, `14.dp` radius) + title + subtitle; inner card with bytes downloaded/total + live `%`; `LinearProgressIndicator` (`height = 8.dp`, `CircleShape`, **`gapSize = 0.dp`**, **`drawStopIndicator = {}`** so no trailing dot appears); full-width `Cancel download` (neutral) pill.
    - **Ready to install**: Circular green check badge (`#30D158`), verified message, preserved-data notice card, `Later` (neutral) + `Install now` (primary) pills.
