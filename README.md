@@ -96,4 +96,10 @@ Available folders:
 
 ## Skills
 
-`skills/` is reserved for personal AI agent skills and reusable instruction files.
+| Skill | Purpose |
+|---|---|
+| [`skills/git-standards`](skills/git-standards/SKILL.md) | Conventional Commits, pre-commit guardrails, `Signed-off-by`, GitHub metadata, and manual CI defaults. |
+| [`skills/design`](skills/design/SKILL.md) | Mockup-first workflow, core visual craft, OKLCH color, web layouts, and Jetpack Compose patterns (Vitro Liquid Glass, concentric pills, sheets, sliders, accent picker, About & Settings). |
+| [`skills/anti-slop`](skills/anti-slop/SKILL.md) | Combined humanizer and anti-AI-slop checklist for prose, commits, mobile apps, and web UIs. |
+
+See [`skills/README.md`](skills/README.md) for install instructions and license notes.
