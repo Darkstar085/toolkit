@@ -258,3 +258,18 @@ Use for full-width CTAs, dialog actions, sheet dismiss pills, and primary action
 
 1. **Matching tile everywhere**: Both Settings hub rows and sub-page rows use the exact same `46.dp` `RoundedCornerShape(14.dp)` container filled with the active accent color/brush and a centered `24.dp` **white** icon. Never mix translucent tinted squares on the hub with solid tiles on sub-pages.
 2. **Zero duplicate icons**: Every icon in the Settings hub, sub-pages, and About rows must be unique (for example `Palette` for Appearance vs `FormatPaint` for Dynamic colors; `Info` for About vs `Description` for License). Verify the full icon list before finishing any Settings edit.
+
+### In-App Updater Design & Release Check (Compose)
+
+Reuse this universal flow for GitHub-hosted app updates so every app behaves and looks consistent:
+
+1. **Dialog states (all inside `GlassOverlayHost` with `WalloraGlassDialog` / `AppGlassDialog`, `glassInnerColor()` inner cards, and `ConcentricGlassPill` actions)**:
+   - **Update available**: App icon (`56.dp`, `16.dp` radius) + app name + short subtitle; summary card with `Your version -> Latest version`, `Size`, and `Released` date separated by an alpha hairline divider; scrollable `What's new` changelog card; preserved-data notice card; trailing `Not now` (neutral) and `Download` (primary) pills.
+   - **Downloading update**: Leading icon tile (`48.dp`, `14.dp` radius) + title + subtitle; inner card with bytes downloaded/total + live `%`; `LinearProgressIndicator` (`height = 8.dp`, `CircleShape`, **`gapSize = 0.dp`**, **`drawStopIndicator = {}`** so no trailing dot appears); full-width `Cancel download` (neutral) pill.
+   - **Ready to install**: Circular green check badge (`#30D158`), verified message, preserved-data notice card, `Later` (neutral) + `Install now` (primary) pills.
+   - **Download failed**: Circular error badge (`#FF375F`), clear retry message, `Close` (neutral) + `Retry` (primary) pills.
+2. **Instant GitHub release check logic**:
+   - Check the release manifest (`app-release.json`) first with `Cache-Control: no-cache` and `Pragma: no-cache`.
+   - Short-circuit on `UpToDate`: if the manifest returns `HTTP 200` and `version <= currentVersion`, return `null` immediately instead of falling through to the GitHub API.
+   - Fall back to the GitHub Releases API only when the manifest returns `HTTP 404`, requiring non-draft, non-prerelease, newer semantic version, APK content type, and a valid `sha256:` digest.
+   - Verify the downloaded APK's SHA-256 digest before marking the state `Ready` and launching the package installer.

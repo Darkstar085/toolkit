@@ -43,6 +43,9 @@ Universal working rules for coding agents (Gemini CLI, Antigravity, Claude Code,
 - Whenever adding a feature, changing user-facing behavior, updating setup/requirements, or changing credits, check `README.md` in the same task and update it if anything is outdated or missing. Run `anti-slop` (Prose & Copy mode) on the wording.
 - Skip `README.md` edits for internal refactors or bug fixes that do not affect documented behavior.
 
+### Toolkit Sync
+- Whenever updating any personal skill or global config/rule, mirror the change into `toolkit` (`C:\Users\darkstar\StudioProjects\toolkit`), commit following `git-standards`, and push.
+
 ---
 
 ## Default Skills & Routing
