@@ -46,16 +46,29 @@ Match the register to the piece: technical docs and commit messages stay plain a
 
 ### What to Cut or Rewrite
 
-1. **Not-X-but-Y framing**: Drop "not just X, but Y", "less X, more Y", or invented denials. Keep real contrasts where both sides matter.
-2. **One-line closers and dramatic fragments**: Cut recap punchlines ("That is the real win", "Let that sink in", "Ultimately..."). End on the fact.
-3. **Staged openers and deep-sounding sayings**: Cut "Here's the thing", "Let's dive in", "I'm thrilled to announce", "At its core", "what really matters".
-4. **Forced triads**: Keep three items only when all three carry distinct meaning. Cut filler added for rhythm.
-5. **Em-dash overuse**: Replace repeated em-dashes (`—`) joining clauses with commas, parentheses, or separate sentences. Keep hyphens/dashes in commands, paths, flags, and numeric ranges.
-6. **Stacked qualifiers**: Collapse "could potentially" or "might arguably" into one accurate qualifier (or none).
-7. **Stock AI words**: Watch for clusters of `additionally`, `crucial`, `delve`, `enduring`, `intricate`, `landscape`, `meaningful`, `pivotal`, `quietly`, `robust`, `showcase`, `tapestry`, `testament`, `underscore`, `seamless`, `supercharge`, `unlock`, `magic`, `game-changing`, `AI-powered`. Swap for concrete facts.
-8. **Inflated significance and sales language**: Remove "milestone", "breathtaking", "groundbreaking", "must-visit", and shallow `-ing` tails ("highlighting strong execution").
+No single word proves text is AI-written. Look for clusters (multiple hits in one paragraph), and in short commits or headlines cut even one vague buzzword if a plain word says the exact same thing.
+
+1. **Not-X-but-Y framing (negative parallelism)**: Drop "not just X, but Y", "less X, more Y", "it's not X; it's Y", or invented denials. Keep real contrasts where both sides matter.
+2. **One-line closers and wrap-ups**: Cut recap punchlines ("That is the real win", "Let that sink in") and formulaic endings ("Overall,", "In conclusion,", "Looking ahead,"). End on the fact.
+3. **Staged openers and deep-sounding sayings**: Cut "Here's the thing", "Let's dive in", "It's worth noting that", "In today's fast-paced...", "At its core", "what really matters".
+4. **Rule of three (forced triads)**: List only as many items as actually exist (two, four, or seven). Cut filler added to hit a rhythmic triplet.
+5. **False ranges**: Cut pseudo-spectrums like "from small scripts to global platforms" when the bounds are not real or measurable.
+6. **Em-dash overuse**: Replace repeated em-dashes (`—`) joining clauses with commas, parentheses, or separate sentences. Keep hyphens/dashes in commands, paths, flags, and numeric ranges.
+7. **Stacked qualifiers and hedged instructions**: Collapse "could potentially" or "might arguably". In docs and READMEs, replace "Depending on your use case, you may want to consider..." with direct instructions ("Run X when Y happens").
+8. **Inflated significance and sales language**: Remove "milestone", "breathtaking", "groundbreaking", "must-visit", and shallow `-ing` tails ("highlighting strong execution", "ensuring a smooth experience").
 9. **Bold-label and emoji clutter**: Turn repeated `**Label:** Label does X` bullets into plain sentences. Remove decorative emojis from headings and UI labels.
-10. **Chatbot residue & meta narration**: Remove "Great question!", "I hope this helps", "the table below compares", and repeating the heading verbatim in the first sentence.
+10. **Chatbot residue, fluffy intros, and meta narration**: Remove "Great question!", "I hope this helps", "the table below compares", repeating the heading in the first sentence, and multi-paragraph philosophical intros before saying what the tool does or how to install it.
+
+### Overused AI Word Watchlist
+
+Replace abstract or elevated words with concrete verbs and facts (sources: Wikipedia `WP:AISIGNS`, Pew Research / COLING / FSU lexical studies):
+
+| Part of speech | Words to flag | Plain alternatives |
+|---|---|---|
+| **Verbs** | `delve`, `underscore`, `highlight`, `emphasize`, `foster`, `enhance`, `empower`, `leverage`, `harness`, `navigate`, `bolster`, `streamline`, `showcase`, `spearhead`, `champion`, `garner`, `boast`, `facilitate`, `unleash`, `utilize`, `elevate`, `consolidate` | `check`, `show`, `use`, `build`, `speed up`, `support`, `combine`, `merge`, `fix`, `add` |
+| **Adjectives** | `crucial`, `pivotal`, `vital`, `essential`, `intricate`, `multifaceted`, `paramount`, `unprecedented`, `meticulous`, `comprehensive`, `robust`, `holistic`, `seamless`, `cutting-edge`, `revolutionary`, `state-of-the-art`, `game-changing`, `commendable`, `noteworthy`, `vibrant`, `tailored` | name the exact property (for example `fast`, `offline`, `small`, `matched`, or drop it) |
+| **Nouns & metaphors** | `tapestry`, `landscape`, `realm`, `beacon`, `paradigm`, `interplay`, `intricacies`, `testament`, `pillar`, `cornerstone` | name the actual system, area, or list |
+| **Transition openers** | `Additionally,`, `Furthermore,`, `Moreover,`, `In conclusion,`, `Overall,`, `Looking ahead,` | start with the point or use `Also` / `Then` only when needed |
 
 ### UI String Checks
 
@@ -131,4 +144,4 @@ Run this quick check before every commit or push:
 Adapted and combined for Darkstar's workflow from:
 - [unslop](https://heydamir.design/unslop) by Damir Sokolovsky (`@heydamir`), licensed under CC BY 4.0.
 - `unslop-anything` patterns drawing on [Impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0), [Hallmark](https://github.com/Nutlope/hallmark) (MIT), [Unslop](https://github.com/heydamir/unslop) (CC BY 4.0), and [idnd](https://github.com/agnogad/i-dont-know-design) (MIT).
-- `humanizer` prose patterns informed by Wikipedia's Signs of AI writing.
+- `humanizer` prose patterns informed by Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (`WP:AISIGNS`) and empirical LLM vocabulary studies (Pew Research, COLING, FSU).

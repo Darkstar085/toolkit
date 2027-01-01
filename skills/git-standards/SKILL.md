@@ -27,8 +27,9 @@ Consistent commit messages, safe pre-commit habits, and accurate GitHub metadata
 | Picking type and scope | [B. Format, Types & Scopes](#b-format-types--scopes) |
 | Writing title, body, and sign-off | [C. Title, Body & Sign-off](#c-title-body--sign-off) |
 | Inspecting changes and checking result | [D. Diff Analysis & Verification](#d-diff-analysis--verification) |
-| Writing repo description and topics | [E. GitHub Repository Metadata](#e-github-repository-metadata) |
-| Adding or editing GitHub Actions | [F. Workflows & CI](#f-workflows--ci) |
+| Catching AI slop in commit text and docs | [E. AI Wording Check](#e-ai-wording-check) |
+| Writing repo description and topics | [F. GitHub Repository Metadata](#f-github-repository-metadata) |
+| Adding or editing GitHub Actions | [G. Workflows & CI](#g-workflows--ci) |
 
 ---
 
@@ -146,7 +147,35 @@ Confirm atomic scope, no stray files, clean formatting, exact `Signed-off-by`, a
 
 ---
 
-## E. GitHub Repository Metadata
+## E. AI Wording Check
+
+Run this check on every commit title, body, README edit, and GitHub description before finalizing (full rules live in `skills/anti-slop`).
+
+### Words to Catch and Replace
+
+| Flagged in commits / docs | Use instead |
+|---|---|
+| `consolidate` | `combine` or `merge` |
+| `utilize`, `leverage`, `harness` | `use` |
+| `streamline`, `optimize` (with no metric) | say what got faster or simpler |
+| `enhance`, `elevate`, `empower`, `bolster`, `foster` | `improve` (only if specific), `add`, `fix`, `support` |
+| `revamp`, `overhaul`, `comprehensively` | say what changed |
+| `delve`, `underscore`, `highlight`, `showcase`, `facilitate`, `align` | state the actual action |
+| `robust`, `seamless`, `comprehensive`, `holistic`, `meticulous`, `pivotal`, `crucial`, `cutting-edge`, `tailored` | drop it or name the real trait (for example `matched`, `offline`) |
+| `ensure` / `ensuring ...`, `highlighting ...` tails | delete the tail or state the real effect |
+| `address edge cases effectively`, `improve code quality`, `enhance overall stability` | name the exact edge case or fix |
+
+### Structural Slop in Commits
+
+- Avoid em-dashes (`—`) in titles, bodies, and descriptions.
+- Avoid forced 3-item lists when there are really 2 or 4 changes.
+- Avoid negative parallelisms (`not just X, but Y`).
+- Avoid repeating the diff line by line (`updated variables, refactored functions`). Explain what changed and why.
+- Avoid fluffy README intros. Lead with what the project does and how to run or install it.
+
+---
+
+## F. GitHub Repository Metadata
 
 ### Description
 
@@ -170,18 +199,18 @@ Rules:
 
 ---
 
-## F. Workflows & CI
+## G. Workflows & CI
 
 - Keep GitHub Actions workflows manual (`workflow_dispatch`) by default unless the user explicitly asks for push, PR, or scheduled triggers.
 
 ---
 
-## G. Final Checklist
+## H. Final Checklist
 
 - [ ] Conventional Commit type and meaningful lowercase scope
 - [ ] Concise imperative title, lowercase, no trailing period
 - [ ] Contiguous `-` bullet body in plain English (no blank lines, no jargon dumps)
-- [ ] Zero em-dashes, buzzwords, or filler (checked with `anti-slop`)
+- [ ] Passed the AI Wording Check (no buzzwords, vague commit tails, em-dashes, forced triads, or filler)
 - [ ] Exact `Signed-off-by: S I P U N <sipunkumar85@gmail.com>` footer
 - [ ] Related tests and `README.md` edits included in the same commit
 - [ ] No stray IDE, cache, binary, or temporary files staged
