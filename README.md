@@ -1,75 +1,91 @@
+<h1 align="center">toolkit</h1>
+
+<p align="center">Setup scripts, Android device scripts, and personal AI agent skills.</p>
+
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/29405483/138224247-544d09ea-9106-4cec-9ac2-08ccb4d19fe0.png" alt="Darkstar toolkit banner">
+  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" alt="Bash">
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android">
+  <img src="https://img.shields.io/badge/Skills-3-2196F3?style=for-the-badge" alt="Skills">
+  <img src="https://img.shields.io/github/last-commit/Darkstar085/toolkit/darkstar?style=for-the-badge&logo=github&logoColor=white&label=Updated&labelColor=24292f&color=0D9488" alt="Last commit">
 </p>
 
-# toolkit
+<p align="center">
+  <a href="#contents">Contents</a> ·
+  <a href="#setup-scripts">Setup</a> ·
+  <a href="#skills">Skills</a> ·
+  <a href="#device-scripts">Devices</a> ·
+  <a href="#git-aliases">Git Aliases</a>
+</p>
 
-Personal setup scripts, Android device source/build helpers, and AI skills.
+---
 
-## Layout
+## Contents
 
-```text
-toolkit/
-├── devices/
-│   ├── avicii/   # OnePlus Nord (avicii) source and kernel scripts
-│   ├── land/     # Xiaomi Redmi 3S (land) source script
-│   └── whyred/   # Xiaomi Redmi Note 5 Pro (whyred) build, HAL, kernel, and source scripts
-├── setup/        # Machine, shell, Git, SSH, and CLI setup scripts
-├── skills/       # AI agent skills and reusable instructions
-├── .gitignore
-└── README.md
-```
-
-## Getting started
-
-```bash
-git clone https://github.com/Darkstar085/toolkit.git
-```
-
-For ROM device scripts, clone into the root of your ROM source tree (for example `~/lineage/toolkit`).
+| Folder | What is inside |
+|---|---|
+| `setup/` | Git config, SSH bootstrap, AOSP build environment, Bash-it, Crowdin CLI, and `ksau` index scripts. |
+| `devices/` | Source, kernel, HAL, and build scripts for `avicii`, `land`, and `whyred`. |
+| `skills/` | Personal AI agent skills for Git standards, UI design, and anti-slop review. |
 
 ## Setup scripts
 
-| Script | What it does |
+Clone the repo and run any setup script from the root:
+
+```bash
+git clone https://github.com/Darkstar085/toolkit.git
+bash toolkit/setup/git.sh
+```
+
+| Script | Purpose |
 |---|---|
-| `setup/git.sh` | Sets global Git user details and adds workflow aliases. |
-| `setup/ssh_bootstrap.sh` | Checks `git`/`gh` (installs dependencies on Termux), authenticates with GitHub, clones the private `Darkstar085/ssh-keys` repo into a temp directory, and runs its `setup.sh`. |
-| `setup/environment_setup.sh` | Installs AOSP build dependencies, GitHub CLI (`gh`), `android-udev-rules`, and `repo` on Ubuntu/Debian/Mint. |
+| `setup/git.sh` | Sets global Git user details and adds 20 workflow aliases. |
+| `setup/ssh_bootstrap.sh` | Checks `git`/`gh` (installs dependencies on Termux), authenticates with GitHub, clones private `Darkstar085/ssh-keys` into a temp directory, and runs its `setup.sh`. |
+| `setup/environment_setup.sh` | Installs AOSP build packages, GitHub CLI (`gh`), `android-udev-rules`, and `repo` on Ubuntu, Debian, or Mint. |
 | `setup/bash_it.sh` | Installs Bash-it and switches the default theme from `bobby` to `zork`. |
 | `setup/crowdin_setup.sh` | Installs Crowdin CLI (`crowdin3.deb`) and required Python packages. |
 | `setup/ksau_index.sh` | Installs `rclone`, `jq`, and `global_index_source`, then runs `ksau setup`. |
 
-Run any setup script from the repo root:
+## Skills
 
-```bash
-bash setup/git.sh
-bash setup/ssh_bootstrap.sh
-```
+| Skill | Category | What it covers | License |
+|---|---|---|---|
+| [`skills/git-standards`](skills/git-standards/SKILL.md) | Git & GitHub | Conventional Commits, pre-commit guardrails, AI wording check, `Signed-off-by`, metadata, and manual CI defaults. | MIT |
+| [`skills/design`](skills/design/SKILL.md) | UI & Compose Design | Mockup-first workflow, core visual craft, OKLCH color, web layouts, and Jetpack Compose patterns (Vitro Liquid Glass, concentric pills, sheets, sliders, accent picker, About, Settings). | MIT |
+| [`skills/anti-slop`](skills/anti-slop/SKILL.md) | Copy & UI Polish | Combined humanizer and mobile/web anti-slop rules with a `WP:AISIGNS` word watchlist. | CC-BY-4.0 |
+
+See [`skills/README.md`](skills/README.md) for local install commands and credits.
 
 ## Device scripts
 
-Run device scripts from your ROM source directory:
+<details>
+<summary>Show device scripts (avicii, land, whyred)</summary>
+
+Clone into the root of your ROM source tree (for example `~/lineage/toolkit`), then run:
 
 ```bash
 bash toolkit/devices/<device>/<script>.sh
 ```
 
-Example:
+| Device | Codename | Folder | Scripts |
+|---|---|---|---|
+| OnePlus Nord | `avicii` | `devices/avicii/` | `avicii.sh`, `kernel.sh` |
+| Xiaomi Redmi 3S | `land` | `devices/land/` | `darkstar.sh` |
+| Xiaomi Redmi Note 5 Pro | `whyred` | `devices/whyred/` | `build.sh`, `darkstar.sh`, `hals.sh`, `kernel.sh` |
+
+Examples:
 
 ```bash
 bash toolkit/devices/whyred/darkstar.sh
 bash toolkit/devices/whyred/build.sh superior
 ```
 
-Available folders:
-
-- `devices/avicii/` (`avicii.sh`, `kernel.sh`)
-- `devices/land/` (`darkstar.sh`)
-- `devices/whyred/` (`build.sh`, `darkstar.sh`, `hals.sh`, `kernel.sh`)
+</details>
 
 ## Git aliases
 
-`setup/git.sh` configures the Git identity and adds these aliases:
+<details>
+<summary>Show all 20 aliases from setup/git.sh</summary>
 
 | Alias | Command | Use case |
 |---|---|---|
@@ -94,12 +110,4 @@ Available folders:
 | `git show` | `show --stat --oneline HEAD` | Show the latest commit summary. |
 | `git undo` | `reset --soft HEAD~1` | Undo the latest commit while keeping its changes staged. |
 
-## Skills
-
-| Skill | Purpose |
-|---|---|
-| [`skills/git-standards`](skills/git-standards/SKILL.md) | Conventional Commits, pre-commit guardrails, `Signed-off-by`, GitHub metadata, and manual CI defaults. |
-| [`skills/design`](skills/design/SKILL.md) | Mockup-first workflow, core visual craft, OKLCH color, web layouts, and Jetpack Compose patterns (Vitro Liquid Glass, concentric pills, sheets, sliders, accent picker, About & Settings). |
-| [`skills/anti-slop`](skills/anti-slop/SKILL.md) | Combined humanizer and anti-AI-slop checklist for prose, commits, mobile apps, and web UIs. |
-
-See [`skills/README.md`](skills/README.md) for install instructions and license notes.
+</details>
