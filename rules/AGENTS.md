@@ -41,6 +41,7 @@ Universal working rules for coding agents (Gemini CLI, Antigravity, Claude Code,
 
 ### Keep README Updated
 - Whenever adding a feature, changing user-facing behavior, updating setup/requirements, or changing credits, check `README.md` in the same task and update it if anything is outdated or missing. Run `anti-slop` (Prose & Copy mode) on the wording.
+- For app READMEs, add one plain, literal emoji on major `##` section headings where it helps scannability (for example `🖼️ Features`, `📸 Screenshots`, `🛠️ Tech Stack`, `📦 Releases`, `📄 License`). Keep bullets, tables, prose, and UI labels free of emoji clutter and avoid cliché hype emojis (such as `✨`, `🚀`, `🔥`).
 - Skip `README.md` edits for internal refactors or bug fixes that do not affect documented behavior.
 
 ### Toolkit Sync

@@ -56,7 +56,7 @@ No single word proves text is AI-written. Look for clusters (multiple hits in on
 6. **Em-dash overuse**: Replace repeated em-dashes (`—`) joining clauses with commas, parentheses, or separate sentences. Keep hyphens/dashes in commands, paths, flags, and numeric ranges.
 7. **Stacked qualifiers and hedged instructions**: Collapse "could potentially" or "might arguably". In docs and READMEs, replace "Depending on your use case, you may want to consider..." with direct instructions ("Run X when Y happens").
 8. **Inflated significance and sales language**: Remove "milestone", "breathtaking", "groundbreaking", "must-visit", and shallow `-ing` tails ("highlighting strong execution", "ensuring a smooth experience").
-9. **Bold-label and emoji clutter**: Turn repeated `**Label:** Label does X` bullets into plain sentences. Remove decorative emojis from headings and UI labels.
+9. **Bold-label and emoji clutter**: Turn repeated `**Label:** Label does X` bullets into plain sentences. Remove decorative emojis from UI labels, bullets, and tables; in app `README.md` files, one plain, literal emoji on major `##` section headings is allowed for scannability (avoid cliché hype emojis like `✨`, `🚀`, `🔥`).
 10. **Chatbot residue, fluffy intros, and meta narration**: Remove "Great question!", "I hope this helps", "the table below compares", repeating the heading in the first sentence, and multi-paragraph philosophical intros before saying what the tool does or how to install it.
 
 ### Overused AI Word Watchlist
