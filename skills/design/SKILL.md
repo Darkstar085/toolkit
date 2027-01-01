@@ -221,8 +221,8 @@ Use for full-width CTAs, dialog actions, sheet dismiss pills, and primary action
 3. **Pure black, surfaces, borders & shaders**:
    - Keep `LocalIsHighContrastDarkTheme = false` even in Pure Black mode with explicit tonal containers: `surfaceContainerLow = 0xFF0A0A0A`, `surfaceContainer = 0xFF121212`, `surfaceContainerHigh = 0xFF1A1A1A`, `surfaceContainerHighest = 0xFF222222`, `outline = 0xFF3A3A3A`.
    - Card tint: `surfaceContainerHigh.copy(alpha = 0.72f)` dark, `White.copy(alpha = 0.86f)` light.
-   - Overlay tint: `surfaceContainerHigh.copy(alpha = 0.34f + glassTint * 0.34f)` dark, `White.copy(alpha = 0.32f + glassTint * 0.40f)` light.
-   - Inner cards/rows inside glass overlays: `White.copy(alpha = 0.07f)` dark / `onSurface.copy(alpha = 0.05f)` light (`rememberGlassInnerColor()`).
+   - Overlay tint (high enough opacity to prevent icon bleed-through behind text): `surfaceContainerHigh.copy(alpha = 0.62f + glassTint * 0.26f)` dark, `White.copy(alpha = 0.68f + glassTint * 0.24f)` light.
+   - Inner cards/rows inside glass overlays: `White.copy(alpha = 0.08f)` dark / `White.copy(alpha = 0.62f)` light (`rememberGlassInnerColor()`).
    - Alpha hairline: `onSurface.copy(alpha = 0.12f)` dark / `0.10f` light.
    - Transparent `Scaffold`s inside backdrop containers must set `contentColor = MaterialTheme.colorScheme.onBackground`.
    - Top bar title beside a circular glass back button: `padding(start = 12.dp)`.
@@ -264,13 +264,18 @@ Exact reusable card recipe with a **top-lit fading border** (visible on the top 
    4. **License** (unique document icon `Description`, never reusing `Info`) -> **License** glass bottom sheet; trailing divider (`1.dp × 34.dp`, `outlineVariant`) + `© <Year>`.
 4. **Support & License bottom sheets (`AppGlassBottomSheetOverlay`)**:
    - **Support**: bold `titleLarge`, inner `20.dp` card (`rememberGlassInnerColor()`, `0.85.dp` alpha hairline) with **UPI** (`ic_upi`), **PayPal** (`ic_paypal`), and **Ko-fi** (`ic_kofi`) rows using matching `46.dp` accent tiles and `70.dp`-inset dividers, plus full-width `48.dp` tonal `ConcentricPillButton` **Close** pill.
-   - **License**: bold `titleLarge`, scrollable inner card (`heightIn(max = 380.dp)`) with full license text (`bodySmall`, `onSurfaceVariant`), plus matching tonal **Close** pill.
+   - **License**: bold `titleLarge`, scrollable inner card (`heightIn(max = 380.dp)`) with full license text (`bodySmall`, `onSurfaceVariant`) and a `32.dp` bottom fade gradient when `scrollState.canScrollForward`, plus matching tonal **Close** pill.
 5. **Footer**: Centered `Made with [22.dp animated heart] by <Author>` (`bodySmall`, `onSurfaceVariant`, `top = 32.dp, bottom = 24.dp`).
 
 ### Settings Icon Consistency & Uniqueness
 
 1. **Matching tile everywhere**: Both Settings hub rows and sub-page rows use the exact same `46.dp` `RoundedCornerShape(14.dp)` container filled with the active accent color/brush and a centered `24.dp` **white** icon. Never mix translucent tinted squares on the hub with solid tiles on sub-pages.
 2. **Zero duplicate icons**: Every icon in the Settings hub, sub-pages, and About rows must be unique (for example `Palette` for Appearance vs `FormatPaint` for Dynamic colors; `Info` for About vs `Description` for License). Verify the full icon list before finishing any Settings edit.
+3. **Hub spacing & section headers**: Always leave `12.dp` spacing before trailing `>` chevrons on Settings hub rows, and use `MaterialTheme.colorScheme.primary` for section headers consistently.
+4. **Concentric Icon Chip (trailing value indicator, optional)**: For Settings rows with a picker value (such as **App Theme**), ask the user first with a visual preview of trailing indicator styles (for example an inline interactive HTML preview) before picking one. When chosen, the concentric icon chip uses a soft accent pill (`primary 0.12f`, `CircleShape`, `padding(start = 4.dp, end = 10.dp, top = 3.dp, bottom = 3.dp)`) containing a nested `20.dp` `primary` circle with a `12.dp` white vector icon + `12.sp` `SemiBold` label + trailing `19.dp` chevron.
+5. **Elastic Pill Switch**: Use a custom `52.dp × 30.dp` `CircleShape` switch (not a scaled-down default Material `Switch`) whose `24.dp` white thumb widens to `30.dp` on press (`spring(0.62f, 460f)`) and glides with `spring(0.60f, 380f)`.
+6. **Theme Picker & Pure Black (optional)**: Ask the user before replacing an existing theme picker UI, and show visual preview options first. When using this layout, show `System`, `Light`, and `Dark` as a single 3-card row with hollow unselected rings (`#475569` on light previews, `White 0.68f` on dark/system previews) and a solid `primary` check circle + `2.dp` `primary` border when selected. Keep **Pure Black** as a separate toggle row shown only in dark mode.
+7. **Status Pill Contrast**: Positive chips (`Allowed` / `Granted`) use `#15803D` text/icon on `14%` green (`#16A34A`) in light mode and `#4ADE80` on `22%` green in dark mode rather than low-contrast accent-on-accent pills.
 
 ### In-App Updater Design & Release Check (Compose)
 
